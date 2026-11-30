@@ -1599,7 +1599,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain).<br>
   Dikutip untuk penggunaan pribadi/liturgi, bukan komersial. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.6.3 · perbaiki baris versi footer 2026-11-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.6.4 · perbaiki teks Santo Santa 2026-11-30</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -3756,7 +3756,7 @@ function klOpen(key, silent) {
     });
     html += `</div>`;
   }
-  if (!html) html = '<p class="nofile">Tidak ada teks bacaan untuk hari ini.</p>';
+  if (!html) html = '<p class="nofile">Tidak ada teks Santo Santa untuk hari ini.</p>';
   // Add full text accordion; Buka/Tutup Semua bar sits above Santo-Santa
   const ftHtml = klRenderFt(key);
   if (html.includes('kl-ft-section') || ftHtml.includes('kl-ft-section')) {
