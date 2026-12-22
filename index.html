@@ -511,7 +511,7 @@ header.folded .titleblock{display:none;}
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
 <div class="titleblock"><h1>🕯️ Katolik Digital Offline</h1>
-<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.8 · periksa pembaruan</button></div>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.9 · periksa pembaruan</button></div>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -1800,7 +1800,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.8 · 28 doa baru (192 doa) 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.9 · 28 doa baru (192 doa) 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -2256,13 +2256,14 @@ function recordSearch() {
   const kw = ($('q').value || '').trim();
   if (!kw) return;
   const low = kw.toLowerCase();
-  recentQ = recentQ.filter(k => k.toLowerCase() !== low);
+  recentQ = recentQ.filter(k => { const kl = k.toLowerCase();
+    return kl !== low && !low.startsWith(kl) && !kl.startsWith(low); });
   recentQ.unshift(kw);
   if (recentQ.length > 8) recentQ.length = 8;
   localStorage.setItem('lm_recent_q', JSON.stringify(recentQ));
   buildChips();
 }
-$('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(recordSearch, 700); });
+$('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(recordSearch, 2500); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(qTimer); recordSearch(); } });
 buildChips();
 renderList();
@@ -2445,13 +2446,14 @@ function mzrecordSearch() {
   const kw = (mz$('mz-q').value || '').trim();
   if (!kw) return;
   const low = kw.toLowerCase();
-  mzRecentQ = mzRecentQ.filter(k => k.toLowerCase() !== low);
+  mzRecentQ = mzRecentQ.filter(k => { const kl = k.toLowerCase();
+    return kl !== low && !low.startsWith(kl) && !kl.startsWith(low); });
   mzRecentQ.unshift(kw);
   if (mzRecentQ.length > 8) mzRecentQ.length = 8;
   localStorage.setItem('lm_recent_mz', JSON.stringify(mzRecentQ));
   mzBuildChips();
 }
-mz$('mz-q').addEventListener('input', () => { clearTimeout(mzqTimer); mzqTimer = setTimeout(mzrecordSearch, 700); });
+mz$('mz-q').addEventListener('input', () => { clearTimeout(mzqTimer); mzqTimer = setTimeout(mzrecordSearch, 2500); });
 mz$('mz-q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(mzqTimer); mzrecordSearch(); } });
 mzBuildChips();
 mzRenderList();
@@ -2539,15 +2541,42 @@ const doaNorm = s => (s||'').toLowerCase().replace(/[^a-z0-9]/g,' ');function do
 }
 
 function doaFiltered() {
-  const q = doaNorm(doa$('doa-q').value);
+  const q = doaNorm(doa$('doa-q').value).trim().replace(/\s+/g, ' ');
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const pool = doaLang === 'jw' ? DOA.filter(d => d.teks_jawa) : DOA;
-  return pool.filter(d => {
-    if (doaCat !== 'Semua' && d.kategori !== doaCat) return false;
-    if (!terms.length) return true;
-    const hay = doaNorm(doaName(d)) + ' ' + doaNorm(d.teks) + ' ' + doaNorm(d.teks_jawa) + ' ' + doaNorm(d.kategori);
-    return terms.every(t => hay.includes(t));
+  const catPool = pool.filter(d => doaCat === 'Semua' || d.kategori === doaCat);
+  if (!terms.length) return catPool;
+  // Ranked search (v4.10.9): exact title > title starts with query >
+  // phrase in title > all words in title > phrase in text > word hits.
+  // "doa" prefix equivalence: "malaikat allah" ~ "Doa Malaikat Allah".
+  const qCore = q.replace(/^doa\s+/, '');
+  const scored = [];
+  catPool.forEach((d, idx) => {
+    const title = doaNorm(doaName(d)).trim().replace(/\s+/g, ' ');
+    const titleCore = title.replace(/^doa\s+(kepada\s+|untuk\s+)?/, '');
+    const text = doaNorm(d.teks) + ' ' + doaNorm(d.teks_jawa);
+    const cat = doaNorm(d.kategori);
+    const hay = title + ' ' + text + ' ' + cat;
+    if (!terms.every(t => hay.includes(t))) return;
+    let score = 0;
+    if (title === q || titleCore === qCore) score += 1000;
+    if (title.startsWith(q) || titleCore.startsWith(qCore)) score += 600;
+    if (title.includes(q) || titleCore.includes(qCore)) score += 500;
+    const titleWords = title.split(/\s+/);
+    terms.forEach(t => {
+      if (titleWords.includes(t)) score += 120;
+      else if (title.includes(t)) score += 60;
+      if (cat.includes(t)) score += 15;
+      if (text.includes(t)) score += 5;
+    });
+    if (terms.length > 1 && text.includes(q)) score += 200;
+    if (terms.length > 1 && text.includes(qCore)) score += 150;
+    // shorter titles are more specific (Malaikat Allah < long variants)
+    score -= Math.min(60, title.length / 4);
+    scored.push({ d, score, idx });
   });
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  return scored.map(x => x.d);
 }
 function doaRenderList() {
   const list = doaFiltered();
@@ -2611,18 +2640,20 @@ applyDoaSize();
 let doaRecentQ = [];
 try { doaRecentQ = JSON.parse(localStorage.getItem('lm_recent_doa') || '[]'); } catch(e) {}
 if (!Array.isArray(doaRecentQ)) doaRecentQ = [];
+doaRecentQ = doaRecentQ.filter((k, i, a) => !a.some((o, j) => j !== i && o.toLowerCase().startsWith(k.toLowerCase()) && o.length > k.length));
 let doaqTimer = null;
 function doarecordSearch() {
   const kw = (doa$('doa-q').value || '').trim();
   if (!kw) return;
   const low = kw.toLowerCase();
-  doaRecentQ = doaRecentQ.filter(k => k.toLowerCase() !== low);
+  doaRecentQ = doaRecentQ.filter(k => { const kl = k.toLowerCase();
+    return kl !== low && !low.startsWith(kl) && !kl.startsWith(low); });
   doaRecentQ.unshift(kw);
   if (doaRecentQ.length > 8) doaRecentQ.length = 8;
   localStorage.setItem('lm_recent_doa', JSON.stringify(doaRecentQ));
   doaRenderChips();
 }
-doa$('doa-q').addEventListener('input', () => { clearTimeout(doaqTimer); doaqTimer = setTimeout(doarecordSearch, 700); });
+doa$('doa-q').addEventListener('input', () => { clearTimeout(doaqTimer); doaqTimer = setTimeout(doarecordSearch, 2500); });
 doa$('doa-q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(doaqTimer); doarecordSearch(); } });
 doa$('doa-q').addEventListener('input', doaRenderList);
 doaRenderChips();
@@ -68605,7 +68636,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.8';
+var APP_VERSION = '4.10.9';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
