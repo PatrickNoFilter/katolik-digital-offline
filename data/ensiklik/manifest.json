@@ -83,7 +83,7 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
    "paragraphs": 50,
-   "bytes": 109032
+   "bytes": 109028
   },
   {
    "slug": "deus-caritas-est",
@@ -95,7 +95,7 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html",
    "paragraphs": 42,
-   "bytes": 90852
+   "bytes": 90847
   },
   {
    "slug": "fides-et-ratio",
@@ -107,7 +107,7 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html",
    "paragraphs": 108,
-   "bytes": 197045
+   "bytes": 197046
   },
   {
    "slug": "evangelium-vitae",
@@ -119,7 +119,7 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html",
    "paragraphs": 105,
-   "bytes": 264790
+   "bytes": 264739
   },
   {
    "slug": "laborem-exercens",
@@ -131,7 +131,7 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html",
    "paragraphs": 27,
-   "bytes": 127478
+   "bytes": 127491
   },
   {
    "slug": "redemptor-hominis",
@@ -143,7 +143,7 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html",
    "paragraphs": 22,
-   "bytes": 122709
+   "bytes": 122714
   }
  ]
 }
