@@ -473,13 +473,37 @@ header.folded { padding-top: calc(19px + env(safe-area-inset-top, 0px)); }
   .drawer-item:hover, .drawer-item:active { background: #eef2ff; }
   .drawer-item.on { background: var(--accent); color: #fff; font-weight: 700; }
 </style>
+
+<style>
+/* v4.10.4: banner ringkas di atas, aman semua tab.
+   Root cause v4.10.3: grid 1fr track auto-minimum + titleblock
+   margin:auto/nowrap chip forced track wider than viewport,
+   Tanya pushed off-screen. Flex + min-width:0 + ellipsis fixes. */
+html,body{overflow-x:hidden;max-width:100%;}
+header{box-sizing:border-box;width:100%;max-width:100vw;overflow:hidden;
+  padding:calc(6px + env(safe-area-inset-top,0px)) 10px 8px;}
+header.folded{padding:calc(4px + env(safe-area-inset-top,0px)) 10px 6px;}
+.headrow{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;}
+#menu-btn{flex:0 0 auto;width:42px;height:44px;}
+#tanya-btn{flex:0 0 auto;height:44px;margin-left:0;justify-self:auto;}
+.titleblock{flex:1 1 auto;min-width:0;margin:0;display:flex;flex-direction:column;
+  align-items:center;text-align:center;gap:2px;overflow:hidden;}
+.titleblock h1{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:16px;line-height:1.2;text-align:center;}
+#version-chip{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:11px;line-height:1.3;padding:1px 8px;}
+header .searchwrap,header .booknav,#pillar-subnav-wrap{max-width:100%;box-sizing:border-box;}
+header .searchwrap{margin-top:7px;}
+header .searchwrap input{width:100%;max-width:100%;box-sizing:border-box;padding:8px 12px;}
+header.folded .titleblock{display:none;}
+</style>
 </head>
 <body>
 <header>
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
 <div class="titleblock"><h1>🕯️ Katolik Digital Offline</h1>
-<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.3 · periksa pembaruan</button></div>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.4 · periksa pembaruan</button></div>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -1748,7 +1772,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.3 · Banner rata tengah, Tanya bacaan pertama/kedua/mazmur 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.4 · Banner ringkas di atas, aman semua tab 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -68230,7 +68254,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.3';
+var APP_VERSION = '4.10.4';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
