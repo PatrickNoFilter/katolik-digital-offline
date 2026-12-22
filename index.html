@@ -382,6 +382,16 @@
 #version-chip:hover, #version-chip:active { background: rgba(255,255,255,.32); }
 .titleblock { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
 .titleblock h1 { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.15; }
+/* v4.10.3: banner rata tengah + aman kamera (cutout) */
+header { padding-top: calc(26px + env(safe-area-inset-top, 0px)); }
+header.folded { padding-top: calc(19px + env(safe-area-inset-top, 0px)); }
+.headrow { display:grid; grid-template-columns:52px 1fr 92px; align-items:center; gap:6px; }
+#menu-btn { justify-self:start; }
+#tanya-btn { justify-self:end; margin-left:0; }
+.titleblock { align-items:center; text-align:center; margin:0 auto; }
+.titleblock h1 { text-align:center; }
+#version-chip { margin:0 auto; }
+@media (max-width:560px){ .headrow{grid-template-columns:46px 1fr 84px;} .titleblock h1{font-size:16px;} }
 #version-chip { padding:2px 8px; font-size:10.5px; }
 #update-dialog { position:fixed; inset:0; z-index:9999; display:none;
     align-items:center; justify-content:center; background:rgba(0,0,0,.45); padding:20px; }
@@ -469,7 +479,7 @@
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
 <div class="titleblock"><h1>🕯️ Katolik Digital Offline</h1>
-<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.2 · periksa pembaruan</button></div>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.3 · periksa pembaruan</button></div>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -1738,7 +1748,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.2 · Versi di banner, ketuk untuk periksa pembaruan 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.3 · Banner rata tengah, Tanya bacaan pertama/kedua/mazmur 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -6210,7 +6220,6 @@ try { if (typeof showTab === 'function') showTab('kl', true); } catch(e){}
 </script>
 
 <script>
-/* KatolikQA engine — verbatim from katolik-qa-prototype/engine.js (2026-12-22) */
 // Katolik QA engine — pure JS, no Node APIs. Runs in Node (prototype) and
 // in the app WebView unchanged. BM25 over prebuilt index + Indonesian
 // stopwords/stemming + Jev-style routing boosts.
@@ -6568,9 +6577,62 @@ try { if (typeof showTab === 'function') showTab('kl', true); } catch(e){}
     return null;
   }
 
+  // Exact-reference mode: "PS 330", "Kompendium KGK nomor 252",
+  // "KHK kanon 915", "PUMR 347", and chapter-only "Mazmur 23" are
+  // lookups by number, not searches — BM25 ranked all of these wrong
+  // (proactive audit 2026-12-22). Returns the verse shape so the
+  // existing UI renderer needs no new mode. Multi-part chunks
+  // ("(1/2)", "(2/2)") are joined in order.
+  function refLookup(index, query) {
+    var q = ' ' + query.toLowerCase().replace(/\s+/g, ' ') + ' ';
+    var m, labelRe = null, notFound = null;
+    if ((m = q.match(/\b(?:ps|puji syukur)\s*(?:nomor|no\.?)?\s*-?(\d{1,3}[a-z]?)\b/)))
+      labelRe = new RegExp('^puji syukur -?' + m[1] + '(?:\\s|—|$)');
+    else if ((m = q.match(/\b(?:kompendium\s+)?kgk\s*(?:nomor|no\.?)?\s*(\d{1,4})\b/))) {
+      // App carries the Kompendium (No. 1-598), not full-KGK paragraphs:
+      // "KGK 1324" must say so instead of confidently returning junk.
+      if (+m[1] > 598) notFound = 'Aplikasi memuat Kompendium KGK No. 1–598, ' +
+        'bukan paragraf KGK lengkap — KGK ' + m[1] + ' tidak ada di aplikasi.';
+      else labelRe = new RegExp('^kompendium kgk no\\. ' + m[1] + '(?:\\s|—|$)');
+    }
+    else if ((m = q.match(/\b(?:khk|kanon|kan\.)\s*(?:nomor|no\.?)?\s*(\d{1,4})\b/)))
+      labelRe = new RegExp('^kitab hukum kanonik kan\\. ' + m[1] + '(?:\\s|—|$)');
+    else if ((m = q.match(/\bpumr\s*(?:nomor|no\.?)?\s*(\d{1,3})\b/)))
+      labelRe = new RegExp('^pumr no\\. ' + m[1] + '(?:\\s|—|$)');
+    if (notFound) return { label: 'Tidak ditemukan', source: 'kgk', text: notFound };
+    if (labelRe) {
+      var parts = [];
+      for (var i = 0; i < index.docs.length; i++)
+        if (labelRe.test(index.docs[i][0].toLowerCase())) parts.push(index.docs[i]);
+      if (!parts.length) return null;
+      return { label: parts[0][0].replace(/\s*\(\d+\/\d+\)$/, ''),
+        source: parts[0][1],
+        text: parts.map(function (d) { return d[2]; }).join('\n') };
+    }
+    // Chapter-only: "Mazmur 23", "isi Yohanes 3" -> whole chapter.
+    m = q.match(/\b([1-3]?\s?[a-z]+(?:\s[a-z]+){0,3})\s+(\d{1,3})\s*\??\s*$/);
+    if (m) {
+      var words = m[1].trim().split(/\s+/);
+      for (var take = words.length; take >= 1; take--) {
+        var book = words.slice(words.length - take).join(' ');
+        book = BOOK_ALIAS[book] || book;
+        var prefix = book + ' ' + m[2] + ':', verses = [];
+        for (var j = 0; j < index.docs.length; j++)
+          if (index.docs[j][0].toLowerCase().indexOf(prefix) === 0)
+            verses.push(index.docs[j]);
+        if (verses.length) return {
+          label: verses[0][0].replace(/:\d+$/, '') + ' (' + verses.length + ' ayat)',
+          source: verses[0][1],
+          text: verses.map(function (d) {
+            return d[0].split(':')[1] + '. ' + d[2]; }).join('\n') };
+      }
+    }
+    return null;
+  }
+
   // Dispatcher: verse ref -> exact, count intent -> count, else BM25.
   function answer(index, query, topK) {
-    var v = verseLookup(index, query);
+    var v = verseLookup(index, query) || refLookup(index, query);
     if (v) return { mode: 'verse', verse: v };
     var c = countPhrase(index, query);
     if (c) return { mode: 'count', count: c };
@@ -6578,7 +6640,7 @@ try { if (typeof showTab === 'function') showTab('kl', true); } catch(e){}
     return { mode: 'search', results: res, assess: assess(index, query, res) };
   }
 
-    root.KatolikQA = { buildIndex: buildIndex, search: search, assess: assess, tokenize: tokenize, stem: stem, route: route, parseCount: parseCount, countPhrase: countPhrase, verseLookup: verseLookup, answer: answer };
+    root.KatolikQA = { buildIndex: buildIndex, search: search, assess: assess, tokenize: tokenize, stem: stem, route: route, parseCount: parseCount, countPhrase: countPhrase, verseLookup: verseLookup, refLookup: refLookup, answer: answer };
 })(typeof module !== 'undefined' && module.exports ? module.exports : this);
 
 </script>
@@ -68168,7 +68230,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.2';
+var APP_VERSION = '4.10.3';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
@@ -68249,18 +68311,50 @@ function tanyaParseDate(q){
   return null;
 }
 function tanyaVerseRange(ref){
-  var m=ref.replace(/\./g,'').match(/(Mat|Mrk|Luk|Yoh)\s+(\d+):(\d+)(?:\s*-\s*(?:(\d+):)?(\d+))?/);
-  if(!m || typeof AL_DATA==='undefined' || !AL_DATA[m[1]]) return null;
-  var book=m[1], c1=+m[2], v1=+m[3], c2=m[4]?+m[4]:c1, v2=m[5]?+m[5]:v1, out=[];
-  for(var c=c1;c<=c2;c++){ var ch=AL_DATA[book][c]||[];
-    ch.forEach(function(x){ if((c>c1||x.v>=v1)&&(c<c2||x.v<=v2)) out.push(x.v+'. '+x.t); }); }
+  if(typeof AL_DATA==='undefined') return null;
+  var r=String(ref||'').trim().replace(/^(MT|Mazmur Tanggapan)\s+/i,'').replace(/\.$/,'');
+  var m=r.match(/^([1-3]?\s?[A-Za-z]+)\.?\s+(.+)$/);
+  if(!m) return null;
+  var book=m[1].replace(/\s+/g,'');
+  var ALIAS={Roma:'Rom',Mazmur:'Mzm',Kidung:'Kid',Ulangan:'Ulang',Kisah:'Kis',Wahyu:'Why'};
+  if(ALIAS[book]) book=ALIAS[book];
+  if(!AL_DATA[book]) return null;
+  var rest=m[2].replace(/\s+/g,'');
+  var out=[], seen={}, curCh=null;
+  function push(c,v){
+    var ch=AL_DATA[book][c]||[];
+    for(var i=0;i<ch.length;i++) if(ch[i].v===v){
+      var key=c+':'+v;
+      if(!seen[key]){ seen[key]=1; out.push(v+'. '+ch[i].t); }
+      return;
+    }
+  }
+  function range(c1,v1,c2,v2){
+    for(var c=c1;c<=c2;c++){
+      var ch=AL_DATA[book][c]||[];
+      ch.forEach(function(x){ if((c>c1||x.v>=v1)&&(c<c2||x.v<=v2)) push(c,x.v); });
+    }
+  }
+  rest.split(';').forEach(function(part){
+    part.split(',').forEach(function(seg){
+      if(!seg) return;
+      var sm=seg.match(/^(?:(\d+):)?(\d+)[a-z]*(?:-(?:(\d+):)?(\d+)[a-z]*)?$/);
+      if(!sm) return;
+      var c1=sm[1]?+sm[1]:curCh; if(!c1) return;
+      curCh=c1;
+      var v1=+sm[2];
+      if(sm[4]){ var c2=sm[3]?+sm[3]:c1; range(c1,v1,c2,+sm[4]); curCh=c2; }
+      else push(c1,v1);
+    });
+  });
   return out.length?out.join(' '):null;
 }
 function tanyaDateIntent(qRaw){
   var q=' '+qRaw.toLowerCase()+' ';
   var isInjil=/injil/.test(q), isBacaan=/bacaan/.test(q),
-      isPerayaan=/perayaan|hari raya|peringatan/.test(q), isSanto=/santo|santa/.test(q);
-  if(!isInjil && !isBacaan && !isPerayaan && !isSanto) return null;
+      isPerayaan=/perayaan|hari raya|peringatan/.test(q), isSanto=/santo|santa/.test(q),
+      isMazmur=/mazmur/.test(q);
+  if(!isInjil && !isBacaan && !isPerayaan && !isSanto && !isMazmur && !/\bbco\b/.test(q)) return null;
   var iso=tanyaParseDate(q);
   if(!iso) return null;
   if(typeof KL==='undefined' || !KL[iso])
@@ -68268,7 +68362,7 @@ function tanyaDateIntent(qRaw){
            ' tidak ada di aplikasi.</p>';
   var e=KL[iso], head=tanyaDateLabel(iso)+' — '+e.t+
       (e.k?' ('+e.k+')':'')+(e.s?' · Masa '+e.s:'')+(e.w?' · Warna '+e.w:'');
-  if(isSanto && !isBacaan && !isInjil){
+  if(isSanto && !isBacaan && !isInjil && !isMazmur){
     var ss=(typeof KL_SS!=='undefined')?KL_SS[iso.slice(5)]:null;
     if(ss && ss.length)
       return '<div class="tanya-card"><div class="tanya-src">'+tanyaEsc(head)+'</div><p><b>'+
@@ -68279,22 +68373,40 @@ function tanyaDateIntent(qRaw){
   var bco='', main=e.b||'';
   var bm=main.match(/^(.*?)\.?\s*BcO\s+(.+)$/);
   if(bm){ main=bm[1]; bco=bm[2].replace(/\.$/,''); }
-  var segs=main.split(';').map(function(x){return x.trim();}).filter(Boolean);
-  var gospel=null;
-  segs.forEach(function(x){ if(/(Mat|Mrk|Luk|Yoh)\.?\s*\d+:/.test(x)) gospel=x; });
-  if(isInjil && gospel){
-    var txt=tanyaVerseRange(gospel);
-    return '<div class="tanya-card"><div class="tanya-src">Injil '+tanyaEsc(head)+
-           '</div><p><b>'+tanyaEsc(gospel)+'</b></p>'+
-           (txt?'<p>'+tanyaEsc(txt)+'</p>':'')+'</div>';
+  var rawSegs=main.split(';').map(function(x){return x.trim();}).filter(Boolean);
+  var segs=[];
+  rawSegs.forEach(function(x){
+    if(segs.length && /^\d+:\d/.test(x)) segs[segs.length-1]+='; '+x;
+    else segs.push(x);
+  });
+  var gospel=null, named={}, seq=0;
+  segs.forEach(function(x){
+    if(/(Mat|Mrk|Luk|Yoh)\.?\s*\d+:/.test(x)){ gospel=x; named['Injil']=x; }
+    else if(/^(Mzm|MT)\b/.test(x)) named['Mazmur Tanggapan']=x;
+    else { seq++; named[seq===1?'Bacaan I':'Bacaan II']=x; }
+  });
+  if(bco) named['BcO']=bco;
+  // specific reading asked -> that reading only, full text
+  var want=null;
+  if(/bacaan\s+(pertama|i|1)\b|bacaan\s+pertama/.test(q)) want='Bacaan I';
+  else if(/bacaan\s+(kedua|ii|2)\b/.test(q)) want='Bacaan II';
+  else if(/mazmur/.test(q)) want='Mazmur Tanggapan';
+  else if(/\bbco\b|bacaan\s+(pilihan|opsional)/.test(q)) want='BcO';
+  else if(isInjil) want='Injil';
+  if(want){
+    var ref=named[want];
+    if(!ref)
+      return '<div class="tanya-card"><div class="tanya-src">'+tanyaEsc(want+' — '+head)+
+             '</div><p>Tidak ada '+tanyaEsc(want)+' pada tanggal ini.</p></div>';
+    var txt=tanyaVerseRange(ref);
+    return '<div class="tanya-card"><div class="tanya-src">'+tanyaEsc(want+' — '+head)+
+           '</div><p><b>'+tanyaEsc(ref)+'</b></p>'+
+           (txt?'<p>'+tanyaEsc(txt)+'</p>':'<p>Teks ayat tidak ditemukan di aplikasi.</p>')+'</div>';
   }
-  if(isBacaan || isInjil){
-    var labels=['Bacaan I','Mazmur Tanggapan','Bacaan II','Injil'];
-    var items=segs.map(function(x,i){
-      var lab=/(Mat|Mrk|Luk|Yoh)\.?\s*\d+:/.test(x)?'Injil':
-              /^(Mzm|MT)\b/.test(x)?'Mazmur Tanggapan':(labels[i]||'Bacaan');
-      return '<li><b>'+lab+':</b> '+tanyaEsc(x)+'</li>'; }).join('');
-    if(bco) items+='<li><b>BcO:</b> '+tanyaEsc(bco)+'</li>';
+  if(isBacaan){
+    var order=['Bacaan I','Mazmur Tanggapan','Bacaan II','Injil','BcO'];
+    var items=order.filter(function(k){return named[k];}).map(function(k){
+      return '<li><b>'+k+':</b> '+tanyaEsc(named[k])+'</li>'; }).join('');
     var gt=gospel?tanyaVerseRange(gospel):null;
     return '<div class="tanya-card"><div class="tanya-src">Bacaan '+tanyaEsc(head)+
            '</div><ul class="tanya-list">'+items+'</ul>'+
