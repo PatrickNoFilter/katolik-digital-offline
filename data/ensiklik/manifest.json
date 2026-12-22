@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "documents": [
   {
    "slug": "magnifica-humanitas",
@@ -11,7 +11,23 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
    "paragraphs": 245,
-   "bytes": 242162
+   "bytes": 242162,
+   "langs": {
+    "en": {
+     "file": "magnifica-humanitas.json",
+     "paragraphs": 245,
+     "bytes": 242162,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+    },
+    "id": {
+     "file": "magnifica-humanitas.id.json",
+     "paragraphs": 245,
+     "bytes": 284150,
+     "source_name": "Katekese Indonesia (katekese.id)",
+     "source_url": "https://katekese.id/budaya-digital/magnifica-humanitas/"
+    }
+   }
   },
   {
    "slug": "dilexit-nos",
@@ -23,7 +39,23 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html",
    "paragraphs": 220,
-   "bytes": 163119
+   "bytes": 163119,
+   "langs": {
+    "en": {
+     "file": "dilexit-nos.json",
+     "paragraphs": 220,
+     "bytes": 163119,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html"
+    },
+    "id": {
+     "file": "dilexit-nos.id.json",
+     "paragraphs": 220,
+     "bytes": 203265,
+     "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 143 (terj. RP. Albertus Bayu Christanto, SCJ dkk)",
+     "source_url": "https://santoyosephnaikoten.net/wp-content/uploads/2025/07/DILEXIT-NOS.pdf"
+    }
+   }
   },
   {
    "slug": "fratelli-tutti",
@@ -35,7 +67,16 @@
    "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124",
    "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf",
    "paragraphs": 287,
-   "bytes": 268329
+   "bytes": 268329,
+   "langs": {
+    "id": {
+     "file": "fratelli-tutti.json",
+     "paragraphs": 287,
+     "bytes": 268329,
+     "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124",
+     "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf"
+    }
+   }
   },
   {
    "slug": "laudato-si",
@@ -47,7 +88,16 @@
    "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)",
    "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf",
    "paragraphs": 246,
-   "bytes": 253087
+   "bytes": 253087,
+   "langs": {
+    "id": {
+     "file": "laudato-si.json",
+     "paragraphs": 246,
+     "bytes": 253087,
+     "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)",
+     "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf"
+    }
+   }
   },
   {
    "slug": "lumen-fidei",
@@ -59,7 +109,23 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html",
    "paragraphs": 60,
-   "bytes": 104275
+   "bytes": 104275,
+   "langs": {
+    "en": {
+     "file": "lumen-fidei.json",
+     "paragraphs": 60,
+     "bytes": 104275,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html"
+    },
+    "id": {
+     "file": "lumen-fidei.id.json",
+     "paragraphs": 60,
+     "bytes": 127226,
+     "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 93 (terj. R.P. T. Krispurwana Cahyadi, SJ)",
+     "source_url": "https://e-library.stkyakobus.ac.id/uploads/ebooks/ebook_6a0a7a2e2e5717.81891671.pdf"
+    }
+   }
   },
   {
    "slug": "caritas-in-veritate",
@@ -71,7 +137,23 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html",
    "paragraphs": 79,
-   "bytes": 175717
+   "bytes": 175717,
+   "langs": {
+    "en": {
+     "file": "caritas-in-veritate.json",
+     "paragraphs": 79,
+     "bytes": 175717,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html"
+    },
+    "id": {
+     "file": "caritas-in-veritate.id.json",
+     "paragraphs": 79,
+     "bytes": 205833,
+     "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 89 (terj. B.R. Agung Prihartana, MSF)",
+     "source_url": "https://e-library.stkyakobus.ac.id/uploads/ebooks/ebook_6a0a75fd15d148.15471574.pdf"
+    }
+   }
   },
   {
    "slug": "spe-salvi",
@@ -83,7 +165,23 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
    "paragraphs": 50,
-   "bytes": 109028
+   "bytes": 109028,
+   "langs": {
+    "en": {
+     "file": "spe-salvi.json",
+     "paragraphs": 50,
+     "bytes": 109028,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html"
+    },
+    "id": {
+     "file": "spe-salvi.id.json",
+     "paragraphs": 50,
+     "bytes": 123985,
+     "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 88 (terj. Mgr. F.X. Hadisumarta, O.Carm & Mgr. A.B. Sinaga, OFMCap)",
+     "source_url": "https://e-library.stkyakobus.ac.id/uploads/ebooks/ebook_6a0a6ebc203e67.83755677.pdf"
+    }
+   }
   },
   {
    "slug": "deus-caritas-est",
@@ -95,7 +193,23 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html",
    "paragraphs": 42,
-   "bytes": 90847
+   "bytes": 90847,
+   "langs": {
+    "en": {
+     "file": "deus-caritas-est.json",
+     "paragraphs": 42,
+     "bytes": 90847,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html"
+    },
+    "id": {
+     "file": "deus-caritas-est.id.json",
+     "paragraphs": 42,
+     "bytes": 92552,
+     "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 83 (terj. Piet Go, O.Carm)",
+     "source_url": "https://keuskupansurabaya.org/media/document/e-Book-DG-83-DEUS-CARITAS-EST.pdf"
+    }
+   }
   },
   {
    "slug": "fides-et-ratio",
@@ -107,7 +221,16 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html",
    "paragraphs": 108,
-   "bytes": 197046
+   "bytes": 197046,
+   "langs": {
+    "en": {
+     "file": "fides-et-ratio.json",
+     "paragraphs": 108,
+     "bytes": 197046,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html"
+    }
+   }
   },
   {
    "slug": "evangelium-vitae",
@@ -119,7 +242,16 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html",
    "paragraphs": 105,
-   "bytes": 264739
+   "bytes": 264739,
+   "langs": {
+    "en": {
+     "file": "evangelium-vitae.json",
+     "paragraphs": 105,
+     "bytes": 264739,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html"
+    }
+   }
   },
   {
    "slug": "laborem-exercens",
@@ -131,7 +263,16 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html",
    "paragraphs": 27,
-   "bytes": 127491
+   "bytes": 127491,
+   "langs": {
+    "en": {
+     "file": "laborem-exercens.json",
+     "paragraphs": 27,
+     "bytes": 127491,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html"
+    }
+   }
   },
   {
    "slug": "redemptor-hominis",
@@ -143,7 +284,16 @@
    "source_name": "vatican.va",
    "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html",
    "paragraphs": 22,
-   "bytes": 122714
+   "bytes": 122714,
+   "langs": {
+    "en": {
+     "file": "redemptor-hominis.json",
+     "paragraphs": 22,
+     "bytes": 122714,
+     "source_name": "vatican.va",
+     "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html"
+    }
+   }
   }
  ]
 }

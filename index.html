@@ -511,7 +511,7 @@ header.folded .titleblock{display:none;}
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
 <div class="titleblock"><h1>🕯️ Katolik Digital Offline</h1>
-<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.5 · periksa pembaruan</button></div>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.6 · periksa pembaruan</button></div>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -1800,7 +1800,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.5 · Banner ringkas di atas, aman semua tab 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.6 · Banner ringkas di atas, aman semua tab 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -68282,7 +68282,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.5';
+var APP_VERSION = '4.10.6';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
@@ -68618,32 +68618,34 @@ else checkUpdate();
 </div>
 
 <script>
-var ENS_DOCS = [{"slug": "magnifica-humanitas", "title": "Magnifica Humanitas", "pope": "Paus Leo XIV", "year": 2026, "topic": "Kecerdasan buatan dan kemanusiaan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html", "paragraphs": 245, "bytes": 242162}, {"slug": "dilexit-nos", "title": "Dilexit Nos", "pope": "Paus Fransiskus", "year": 2024, "topic": "Hati Kudus Yesus", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html", "paragraphs": 220, "bytes": 163119}, {"slug": "fratelli-tutti", "title": "Fratelli Tutti", "pope": "Paus Fransiskus", "year": 2020, "topic": "Persaudaraan dan persahabatan sosial", "lang": "id", "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124", "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf", "paragraphs": 287, "bytes": 268329}, {"slug": "laudato-si", "title": "Laudato Si'", "pope": "Paus Fransiskus", "year": 2015, "topic": "Perawatan rumah kita bersama (lingkungan)", "lang": "id", "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)", "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf", "paragraphs": 246, "bytes": 253087}, {"slug": "lumen-fidei", "title": "Lumen Fidei", "pope": "Paus Fransiskus", "year": 2013, "topic": "Cahaya iman", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html", "paragraphs": 60, "bytes": 104275}, {"slug": "caritas-in-veritate", "title": "Caritas in Veritate", "pope": "Paus Benediktus XVI", "year": 2009, "topic": "Pembangunan manusia integral", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html", "paragraphs": 79, "bytes": 175717}, {"slug": "spe-salvi", "title": "Spe Salvi", "pope": "Paus Benediktus XVI", "year": 2007, "topic": "Pengharapan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html", "paragraphs": 50, "bytes": 109032}, {"slug": "deus-caritas-est", "title": "Deus Caritas Est", "pope": "Paus Benediktus XVI", "year": 2005, "topic": "Kasih", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html", "paragraphs": 42, "bytes": 90852}, {"slug": "fides-et-ratio", "title": "Fides et Ratio", "pope": "Paus Yohanes Paulus II", "year": 1998, "topic": "Iman dan akal budi", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html", "paragraphs": 108, "bytes": 197045}, {"slug": "evangelium-vitae", "title": "Evangelium Vitae", "pope": "Paus Yohanes Paulus II", "year": 1995, "topic": "Injil kehidupan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html", "paragraphs": 105, "bytes": 264790}, {"slug": "laborem-exercens", "title": "Laborem Exercens", "pope": "Paus Yohanes Paulus II", "year": 1981, "topic": "Kerja manusia", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html", "paragraphs": 27, "bytes": 127478}, {"slug": "redemptor-hominis", "title": "Redemptor Hominis", "pope": "Paus Yohanes Paulus II", "year": 1979, "topic": "Kristus Penebus manusia", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html", "paragraphs": 22, "bytes": 122709}];
+var ENS_DOCS = [{"slug": "magnifica-humanitas", "title": "Magnifica Humanitas", "pope": "Paus Leo XIV", "year": 2026, "topic": "Kecerdasan buatan dan kemanusiaan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html", "paragraphs": 245, "bytes": 242162, "langs": {"en": {"file": "magnifica-humanitas.json", "paragraphs": 245, "bytes": 242162, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"}, "id": {"file": "magnifica-humanitas.id.json", "paragraphs": 245, "bytes": 284150, "source_name": "Katekese Indonesia (katekese.id)", "source_url": "https://katekese.id/budaya-digital/magnifica-humanitas/"}}}, {"slug": "dilexit-nos", "title": "Dilexit Nos", "pope": "Paus Fransiskus", "year": 2024, "topic": "Hati Kudus Yesus", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html", "paragraphs": 220, "bytes": 163119, "langs": {"en": {"file": "dilexit-nos.json", "paragraphs": 220, "bytes": 163119, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html"}, "id": {"file": "dilexit-nos.id.json", "paragraphs": 220, "bytes": 203265, "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 143 (terj. RP. Albertus Bayu Christanto, SCJ dkk)", "source_url": "https://santoyosephnaikoten.net/wp-content/uploads/2025/07/DILEXIT-NOS.pdf"}}}, {"slug": "fratelli-tutti", "title": "Fratelli Tutti", "pope": "Paus Fransiskus", "year": 2020, "topic": "Persaudaraan dan persahabatan sosial", "lang": "id", "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124", "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf", "paragraphs": 287, "bytes": 268329, "langs": {"id": {"file": "fratelli-tutti.json", "paragraphs": 287, "bytes": 268329, "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124", "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf"}}}, {"slug": "laudato-si", "title": "Laudato Si'", "pope": "Paus Fransiskus", "year": 2015, "topic": "Perawatan rumah kita bersama (lingkungan)", "lang": "id", "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)", "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf", "paragraphs": 246, "bytes": 253087, "langs": {"id": {"file": "laudato-si.json", "paragraphs": 246, "bytes": 253087, "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)", "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf"}}}, {"slug": "lumen-fidei", "title": "Lumen Fidei", "pope": "Paus Fransiskus", "year": 2013, "topic": "Cahaya iman", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html", "paragraphs": 60, "bytes": 104275, "langs": {"en": {"file": "lumen-fidei.json", "paragraphs": 60, "bytes": 104275, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html"}, "id": {"file": "lumen-fidei.id.json", "paragraphs": 60, "bytes": 127226, "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 93 (terj. R.P. T. Krispurwana Cahyadi, SJ)", "source_url": "https://e-library.stkyakobus.ac.id/uploads/ebooks/ebook_6a0a7a2e2e5717.81891671.pdf"}}}, {"slug": "caritas-in-veritate", "title": "Caritas in Veritate", "pope": "Paus Benediktus XVI", "year": 2009, "topic": "Pembangunan manusia integral", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html", "paragraphs": 79, "bytes": 175717, "langs": {"en": {"file": "caritas-in-veritate.json", "paragraphs": 79, "bytes": 175717, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html"}, "id": {"file": "caritas-in-veritate.id.json", "paragraphs": 79, "bytes": 205833, "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 89 (terj. B.R. Agung Prihartana, MSF)", "source_url": "https://e-library.stkyakobus.ac.id/uploads/ebooks/ebook_6a0a75fd15d148.15471574.pdf"}}}, {"slug": "spe-salvi", "title": "Spe Salvi", "pope": "Paus Benediktus XVI", "year": 2007, "topic": "Pengharapan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html", "paragraphs": 50, "bytes": 109028, "langs": {"en": {"file": "spe-salvi.json", "paragraphs": 50, "bytes": 109028, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html"}, "id": {"file": "spe-salvi.id.json", "paragraphs": 50, "bytes": 123985, "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 88 (terj. Mgr. F.X. Hadisumarta, O.Carm & Mgr. A.B. Sinaga, OFMCap)", "source_url": "https://e-library.stkyakobus.ac.id/uploads/ebooks/ebook_6a0a6ebc203e67.83755677.pdf"}}}, {"slug": "deus-caritas-est", "title": "Deus Caritas Est", "pope": "Paus Benediktus XVI", "year": 2005, "topic": "Kasih", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html", "paragraphs": 42, "bytes": 90847, "langs": {"en": {"file": "deus-caritas-est.json", "paragraphs": 42, "bytes": 90847, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html"}, "id": {"file": "deus-caritas-est.id.json", "paragraphs": 42, "bytes": 92552, "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 83 (terj. Piet Go, O.Carm)", "source_url": "https://keuskupansurabaya.org/media/document/e-Book-DG-83-DEUS-CARITAS-EST.pdf"}}}, {"slug": "fides-et-ratio", "title": "Fides et Ratio", "pope": "Paus Yohanes Paulus II", "year": 1998, "topic": "Iman dan akal budi", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html", "paragraphs": 108, "bytes": 197046, "langs": {"en": {"file": "fides-et-ratio.json", "paragraphs": 108, "bytes": 197046, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html"}}}, {"slug": "evangelium-vitae", "title": "Evangelium Vitae", "pope": "Paus Yohanes Paulus II", "year": 1995, "topic": "Injil kehidupan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html", "paragraphs": 105, "bytes": 264739, "langs": {"en": {"file": "evangelium-vitae.json", "paragraphs": 105, "bytes": 264739, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html"}}}, {"slug": "laborem-exercens", "title": "Laborem Exercens", "pope": "Paus Yohanes Paulus II", "year": 1981, "topic": "Kerja manusia", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html", "paragraphs": 27, "bytes": 127491, "langs": {"en": {"file": "laborem-exercens.json", "paragraphs": 27, "bytes": 127491, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html"}}}, {"slug": "redemptor-hominis", "title": "Redemptor Hominis", "pope": "Paus Yohanes Paulus II", "year": 1979, "topic": "Kristus Penebus manusia", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html", "paragraphs": 22, "bytes": 122714, "langs": {"en": {"file": "redemptor-hominis.json", "paragraphs": 22, "bytes": 122714, "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html"}}}];
 var ENS_BASE = 'https://raw.githubusercontent.com/PatrickNoFilter/katolik-digital-offline/main/data/ensiklik/';
-var ensCur = null, ensFsPx = 17;
+var ensCur = null, ensCurLang = null, ensFsPx = 17;
 function ensEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-function ensKey(slug){ return 'ens_'+slug; }
-function ensCached(slug){
+function ensDoc(slug){ var d=null; ENS_DOCS.forEach(function(x){ if(x.slug===slug)d=x; }); return d; }
+function ensLangs(doc){ return doc.langs?Object.keys(doc.langs):[doc.lang]; }
+function ensKey(slug,lang){ var d=ensDoc(slug); return 'ens_'+slug+((d&&lang&&lang!==d.lang)?'_'+lang:''); }
+function ensCached(slug,lang){
   try{
-    var meta = localStorage.getItem(ensKey(slug)+'_meta');
+    var meta = localStorage.getItem(ensKey(slug,lang)+'_meta');
     if(!meta) return null;
     var n = parseInt(meta,10), parts=[];
-    for(var i=0;i<n;i++){ var p=localStorage.getItem(ensKey(slug)+'_'+i); if(p==null) return null; parts.push(p); }
+    for(var i=0;i<n;i++){ var p=localStorage.getItem(ensKey(slug,lang)+'_'+i); if(p==null) return null; parts.push(p); }
     return JSON.parse(parts.join(''));
   }catch(e){ return null; }
 }
-function ensStore(slug, text){
+function ensStore(slug, lang, text){
   var CH=400000, n=Math.ceil(text.length/CH);
-  ensDelete(slug);
-  for(var i=0;i<n;i++) localStorage.setItem(ensKey(slug)+'_'+i, text.slice(i*CH,(i+1)*CH));
-  localStorage.setItem(ensKey(slug)+'_meta', String(n));
+  ensDelete(slug,lang);
+  for(var i=0;i<n;i++) localStorage.setItem(ensKey(slug,lang)+'_'+i, text.slice(i*CH,(i+1)*CH));
+  localStorage.setItem(ensKey(slug,lang)+'_meta', String(n));
 }
-function ensDelete(slug){
+function ensDelete(slug,lang){
   try{
-    var meta=localStorage.getItem(ensKey(slug)+'_meta');
+    var meta=localStorage.getItem(ensKey(slug,lang)+'_meta');
     var n=meta?parseInt(meta,10):0;
-    for(var i=0;i<n;i++) localStorage.removeItem(ensKey(slug)+'_'+i);
-    localStorage.removeItem(ensKey(slug)+'_meta');
+    for(var i=0;i<n;i++) localStorage.removeItem(ensKey(slug,lang)+'_'+i);
+    localStorage.removeItem(ensKey(slug,lang)+'_meta');
   }catch(e){}
 }
 function ensOpen(silent){ showTab('ens', silent); ensShowList(); }
@@ -68658,41 +68660,62 @@ function ensRenderList(){
   if(cl) cl.textContent = ENS_DOCS.length + ' ensiklik · unduh sekali, baca offline';
   var h='';
   ENS_DOCS.forEach(function(d){
-    var dl = !!localStorage.getItem(ensKey(d.slug)+'_meta');
-    h += '<li onclick="ensTap(\''+d.slug+'\')"><div class="stitle">'+ensEsc(d.title)+
-      '<span class="ens-badge">'+(d.lang==='id'?'Indonesia':'English')+'</span>'+
-      (dl?'<span class="ens-badge dl">✓ Terunduh</span>':'<span class="ens-badge">⬇ Unduh '+Math.round(d.bytes/1024)+' KB</span>')+
+    var badges='';
+    ensLangs(d).sort().forEach(function(lg){
+      var dl=!!localStorage.getItem(ensKey(d.slug,lg)+'_meta');
+      badges+='<span class="ens-badge'+(dl?' dl':'')+'">'+(lg==='id'?'Indonesia':'English')+(dl?' ✓':' ⬇ '+Math.round(d.langs[lg].bytes/1024)+' KB')+'</span>';
+    });
+    h += '<li onclick="ensTap(\''+d.slug+'\')"><div class="stitle">'+ensEsc(d.title)+badges+
       '</div><div class="sinfo">'+ensEsc(d.pope)+' · '+d.year+' · '+ensEsc(d.topic)+' · '+d.paragraphs+' nomor</div></li>';
   });
   ul.innerHTML=h;
 }
 function ensTap(slug){
-  var doc=null; ENS_DOCS.forEach(function(d){ if(d.slug===slug) doc=d; });
-  if(!doc) return;
-  var cached=ensCached(slug);
-  if(cached){ ensRender(doc,cached); return; }
+  var doc=ensDoc(slug); if(!doc) return;
+  var langs=ensLangs(doc);
+  if(langs.length>1){
+    var ul=document.getElementById('ens-list');
+    var h='<li><div class="stitle">'+ensEsc(doc.title)+'</div><div class="sinfo">Pilih bahasa:</div></li>';
+    ['id','en'].forEach(function(lg){
+      if(langs.indexOf(lg)<0) return;
+      var dl=!!localStorage.getItem(ensKey(slug,lg)+'_meta');
+      h+='<li onclick="ensOpenLang(\''+slug+'\',\''+lg+'\')"><div class="stitle">'+(lg==='id'?'🇮🇩 Bahasa Indonesia':'🇬🇧 English')+
+        '<span class="ens-badge'+(dl?' dl':'')+'">'+(dl?'✓ Terunduh':'⬇ Unduh '+Math.round(doc.langs[lg].bytes/1024)+' KB')+'</span></div>'+
+        '<div class="sinfo">'+ensEsc(doc.langs[lg].source_name)+'</div></li>';
+    });
+    h+='<li onclick="ensRenderList()"><div class="stitle">← Kembali</div></li>';
+    if(ul) ul.innerHTML=h;
+    return;
+  }
+  ensOpenLang(slug, langs[0]);
+}
+function ensOpenLang(slug,lang){
+  var doc=ensDoc(slug); if(!doc) return;
+  var cached=ensCached(slug,lang);
+  if(cached){ ensRender(doc,cached,lang); return; }
   var ul=document.getElementById('ens-list');
-  if(ul) ul.innerHTML='<li><div class="stitle">Mengunduh '+ensEsc(doc.title)+'…</div><div class="sinfo">Butuh internet untuk unduhan pertama.</div></li>';
-  fetch(ENS_BASE+slug+'.json').then(function(r){
+  if(ul) ul.innerHTML='<li><div class="stitle">Mengunduh '+ensEsc(doc.title)+' ('+(lang==='id'?'Indonesia':'English')+')…</div><div class="sinfo">Butuh internet untuk unduhan pertama.</div></li>';
+  var file=(doc.langs&&doc.langs[lang])?doc.langs[lang].file:slug+'.json';
+  fetch(ENS_BASE+file).then(function(r){
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.text();
   }).then(function(text){
     var data=JSON.parse(text);
-    try{ ensStore(slug,text); }
-    catch(e){ /* quota: tetap tampilkan, tidak tersimpan */ data._unsaved=true; }
-    ensRender(doc,data);
+    try{ ensStore(slug,lang,text); }
+    catch(e){ data._unsaved=true; }
+    ensRender(doc,data,lang);
   }).catch(function(e){
     ensRenderList();
     alert('Gagal mengunduh '+doc.title+'. Periksa koneksi internet lalu coba lagi. ('+e.message+')');
   });
 }
-function ensRender(doc,data){
-  ensCur=doc;
+function ensRender(doc,data,lang){
+  ensCur=doc; ensCurLang=lang||data.lang||doc.lang;
   document.getElementById('ens-list-wrap').style.display='none';
   var det=document.getElementById('ens-detail'); det.style.display='block';
   document.getElementById('ens-d-num').textContent='Ensiklik · '+doc.pope+' · '+doc.year;
   document.getElementById('ens-d-title').textContent=doc.title;
-  document.getElementById('ens-d-info').textContent=doc.topic+' · '+(doc.lang==='id'?'Bahasa Indonesia':'English')+' · '+data.paragraphs.length+' nomor'+(data._unsaved?' · (tidak tersimpan: penyimpanan penuh)':'');
+  document.getElementById('ens-d-info').textContent=doc.topic+' · '+((data.lang||ensCurLang)==='id'?'Bahasa Indonesia':'English')+' · '+data.paragraphs.length+' nomor'+(data._unsaved?' · (tidak tersimpan: penyimpanan penuh)':'');
   var body=document.getElementById('ens-d-content');
   body.style.fontSize=ensFsPx+'px';
   body.innerHTML=data.paragraphs.map(function(p){
@@ -68703,7 +68726,7 @@ function ensRender(doc,data){
   try{ history.pushState({t:'ens',slug:doc.slug},''); }catch(e){}
 }
 function ensFs(d){ ensFsPx=Math.max(13,Math.min(26,ensFsPx+d)); var b=document.getElementById('ens-d-content'); if(b)b.style.fontSize=ensFsPx+'px'; }
-function ensDeleteCurrent(){ if(!ensCur)return; ensDelete(ensCur.slug); ensShowList(); }
+function ensDeleteCurrent(){ if(!ensCur)return; ensDelete(ensCur.slug,ensCurLang); ensShowList(); }
 function tanyaEnsiklikIntent(qRaw){
   var q=' '+qRaw.toLowerCase()+' ';
   if(!/ensiklik/.test(q)) return null;
@@ -68717,8 +68740,8 @@ function tanyaEnsiklikIntent(qRaw){
   if(!hits.length) hits=ENS_DOCS;
   var h='<div class="tanya-card"><div class="tanya-src">Ensiklik Paus</div>';
   hits.slice(0,6).forEach(function(d){
-    var dl=!!localStorage.getItem(ensKey(d.slug)+'_meta');
-    h+='<p><b>'+ensEsc(d.title)+'</b> — '+ensEsc(d.pope)+' ('+d.year+'), '+ensEsc(d.topic)+'. '+
+    var dl=ensLangs(d).some(function(lg){return !!localStorage.getItem(ensKey(d.slug,lg)+'_meta');});
+    h+='<p><b>'+ensEsc(d.title)+'</b> — '+ensEsc(d.pope)+' ('+d.year+'), '+ensEsc(d.topic)+'. '+(d.langs&&d.langs.id?'Tersedia bahasa Indonesia. ':'')+
       (dl?'Sudah terunduh, buka Magisterium → Ensiklik.':'Belum terunduh: buka Magisterium → Ensiklik, ketuk untuk mengunduh (butuh internet sekali), lalu terbaca offline.')+'</p>';
   });
   return h+'</div>';
