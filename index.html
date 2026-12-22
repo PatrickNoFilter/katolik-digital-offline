@@ -376,6 +376,26 @@
     height:48px; border-radius:10px; padding:2px 12px; cursor:pointer; flex-shrink:0;
     font-family:inherit; font-size:14px; font-weight:700; margin-left:auto; }
   #tanya-btn:hover, #tanya-btn:active, #tanya-btn.on { background: rgba(255,255,255,.32); }
+#version-chip { background: rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:4px 9px; cursor:pointer; flex-shrink:0;
+    font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.3px; }
+#version-chip:hover, #version-chip:active { background: rgba(255,255,255,.32); }
+#update-dialog { position:fixed; inset:0; z-index:9999; display:none;
+    align-items:center; justify-content:center; background:rgba(0,0,0,.45); padding:20px; }
+#update-dialog.open { display:flex; }
+.update-card { background:#fff; color:#1a1a2e; border-radius:16px; padding:24px 22px;
+    max-width:340px; width:100%; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.35);
+    animation:update-pop .22s ease-out; }
+@keyframes update-pop { from { transform:scale(.92); opacity:0; } to { transform:scale(1); opacity:1; } }
+.update-spinner { width:42px; height:42px; margin:4px auto 14px; border-radius:50%;
+    border:4px solid #dbe4ff; border-top-color:#2456d6; animation:update-spin .8s linear infinite; }
+@keyframes update-spin { to { transform:rotate(360deg); } }
+.update-msg { font-size:15px; line-height:1.5; margin:0 0 18px; }
+.update-btns { display:flex; gap:10px; justify-content:center; }
+.update-btns a, .update-btns button { font-family:inherit; font-size:14px; font-weight:700;
+    border-radius:10px; padding:11px 20px; cursor:pointer; text-decoration:none; }
+.update-btns .upd-primary { background:#2456d6; color:#fff; border:1px solid #2456d6; }
+.update-btns .upd-plain { background:#eef2ff; color:#2456d6; border:1px solid #c9d6ff; }
 .headrow h1 { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:18px; }
 .headrow h1 small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; }
 @media (max-width:560px){ .headrow h1 { font-size:16px; } .headrow h1 small { display:none; } #tanya-btn { padding:2px 9px; font-size:13px; } }
@@ -446,6 +466,7 @@
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
 <h1>🕯️ Katolik Digital Offline <small>Puji Syukur + Mazmur &amp; BPI — lagumisa.web.id (mirror lokal)</small></h1>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.1</button>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -1713,7 +1734,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.0 · Fitur Tanya + pemberitahuan versi baru 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.1 · Versi di banner, ketuk untuk periksa pembaruan 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -68143,7 +68164,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.0';
+var APP_VERSION = '4.10.1';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
@@ -68254,23 +68275,28 @@ function tanyaVerCmp(a, b){
   for (var i = 0; i < 3; i++) { if ((pa[i]||0) !== (pb[i]||0)) return (pa[i]||0) - (pb[i]||0); }
   return 0;
 }
+function fetchLatestRelease(){
+  return fetch('https://api.github.com/repos/PatrickNoFilter/katolik-digital-offline/releases/latest')
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+}
+function latestApkUrl(rel){
+  var apk = null;
+  (rel.assets || []).forEach(function(x){ if (/\.apk$/i.test(x.name)) apk = x.browser_download_url; });
+  return apk || rel.html_url;
+}
+/* Auto check: every launch (github channel only), silent on failure.
+   Per-version dismissal still respected. Manual tap bypasses dismissal. */
 function checkUpdate(){
+  var chip = document.getElementById('version-chip');
+  if (chip) chip.textContent = 'v' + APP_VERSION;
   if (UPDATE_CHANNEL !== 'github' || typeof fetch === 'undefined') return;
-  try {
-    var last = +localStorage.getItem('lm_update_check') || 0;
-    if (Date.now() - last < 86400000) return;
-    localStorage.setItem('lm_update_check', String(Date.now()));
-  } catch(e){}
-  fetch('https://api.github.com/repos/PatrickNoFilter/katolik-digital-offline/releases/latest')
-    .then(function(r){ return r.ok ? r.json() : null; })
+  fetchLatestRelease()
     .then(function(rel){
       if (!rel || !rel.tag_name) return;
       var ver = rel.tag_name.replace(/^v/, '');
       if (tanyaVerCmp(ver, APP_VERSION) <= 0) return;
       try { if (localStorage.getItem('lm_update_dismissed') === ver) return; } catch(e){}
-      var apk = null;
-      (rel.assets || []).forEach(function(x){ if (/\.apk$/i.test(x.name)) apk = x.browser_download_url; });
-      var url = apk || rel.html_url;
+      var url = latestApkUrl(rel);
       var bar = document.createElement('div');
       bar.id = 'update-banner';
       bar.innerHTML = '<span>Versi baru v' + tanyaEsc(ver) + ' tersedia</span>' +
@@ -68284,8 +68310,59 @@ function checkUpdate(){
     })
     .catch(function(){ /* offline: silent */ });
 }
+function closeUpdateDialog(){
+  var d = document.getElementById('update-dialog');
+  if (d) d.classList.remove('open');
+}
+function updateDialogState(spinning, msg, btnsHtml){
+  var d = document.getElementById('update-dialog');
+  if (!d) return;
+  d.classList.add('open');
+  document.getElementById('update-spinner').style.display = spinning ? '' : 'none';
+  document.getElementById('update-msg').textContent = msg;
+  document.getElementById('update-btns').innerHTML = btnsHtml || '';
+}
+/* Tap version chip: animated dialog. Play channel: updates via Play Store. */
+function checkUpdateManual(){
+  if (UPDATE_CHANNEL !== 'github') {
+    updateDialogState(false, 'Anda memakai versi v' + APP_VERSION + '. Pembaruan tersedia melalui Play Store.',
+      '<button class="upd-primary" onclick="closeUpdateDialog()">Tutup</button>');
+    return;
+  }
+  if (typeof fetch === 'undefined') {
+    updateDialogState(false, 'Tidak dapat memeriksa. Periksa koneksi internet.',
+      '<button class="upd-primary" onclick="closeUpdateDialog()">Tutup</button>');
+    return;
+  }
+  updateDialogState(true, 'Memeriksa pembaruan…', '');
+  fetchLatestRelease()
+    .then(function(rel){
+      var ver = (rel && rel.tag_name || '').replace(/^v/, '');
+      if (!ver) throw new Error('no tag');
+      if (tanyaVerCmp(ver, APP_VERSION) <= 0) {
+        updateDialogState(false, 'Anda memakai versi terbaru (v' + APP_VERSION + ').',
+          '<button class="upd-primary" onclick="closeUpdateDialog()">Tutup</button>');
+        return;
+      }
+      try { localStorage.removeItem('lm_update_dismissed'); } catch(e){}
+      updateDialogState(false, 'Versi baru v' + ver + ' tersedia (Anda memakai v' + APP_VERSION + ').',
+        '<a class="upd-primary" href="' + tanyaEsc(latestApkUrl(rel)) + '" target="_blank" rel="noopener">Unduh</a>' +
+        '<button class="upd-plain" onclick="closeUpdateDialog()">Nanti</button>');
+    })
+    .catch(function(){
+      updateDialogState(false, 'Tidak dapat memeriksa. Periksa koneksi internet.',
+        '<button class="upd-primary" onclick="closeUpdateDialog()">Tutup</button>');
+    });
+}
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkUpdate);
 else checkUpdate();
 </script>
+<div id="update-dialog" onclick="if(event.target===this)closeUpdateDialog()">
+  <div class="update-card" role="dialog" aria-modal="true" aria-label="Periksa pembaruan">
+    <div class="update-spinner" id="update-spinner"></div>
+    <p class="update-msg" id="update-msg">Memeriksa pembaruan…</p>
+    <div class="update-btns" id="update-btns"></div>
+  </div>
+</div>
 </body>
 </html>
