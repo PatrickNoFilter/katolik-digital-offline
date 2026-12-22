@@ -380,6 +380,9 @@
     border-radius:999px; padding:4px 9px; cursor:pointer; flex-shrink:0;
     font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.3px; }
 #version-chip:hover, #version-chip:active { background: rgba(255,255,255,.32); }
+.titleblock { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.titleblock h1 { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.15; }
+#version-chip { padding:2px 8px; font-size:10.5px; }
 #update-dialog { position:fixed; inset:0; z-index:9999; display:none;
     align-items:center; justify-content:center; background:rgba(0,0,0,.45); padding:20px; }
 #update-dialog.open { display:flex; }
@@ -465,8 +468,8 @@
 <header>
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
-<h1>🕯️ Katolik Digital Offline <small>Puji Syukur + Mazmur &amp; BPI — lagumisa.web.id (mirror lokal)</small></h1>
-<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.1</button>
+<div class="titleblock"><h1>🕯️ Katolik Digital Offline</h1>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.2 · periksa pembaruan</button></div>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -1718,6 +1721,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
     <button onclick="tanyaAsk(this.textContent)">Berapa kali muncul di injil kata berjaga-jagalah?</button>
     <button onclick="tanyaAsk(this.textContent)">Roma 12:12</button>
     <button onclick="tanyaAsk(this.textContent)">Kapan Paskah 2027?</button>
+    <button onclick="tanyaAsk(this.textContent)">Bacaan Injil hari ini</button>
   </div>
   <div id="tanya-answer"></div>
 </div>
@@ -1734,7 +1738,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.1 · Versi di banner, ketuk untuk periksa pembaruan 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.2 · Versi di banner, ketuk untuk periksa pembaruan 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -68164,7 +68168,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.1';
+var APP_VERSION = '4.10.2';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
@@ -68221,12 +68225,96 @@ function tanyaGrow(el){ if(!el) return; el.style.height='auto';
 function tanyaClear(){ var i=document.getElementById('tanya-q');
   if(i){ i.value=''; tanyaGrow(i); i.focus(); }
   var o=document.getElementById('tanya-answer'); if(o) o.innerHTML=''; }
+
+/* ----- Tanya sadar tanggal: bacaan/perayaan/santo hari ini/besok/kemarin
+   + tanggal eksplisit. Data: KL (kalender), KL_SS (santo), AL_DATA (ayat).
+   Mengembalikan HTML kartu, atau null -> lanjut BM25. ----- */
+var TANYA_BULAN = {januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,
+  agustus:8,september:9,oktober:10,november:11,desember:12};
+var TANYA_HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var TANYA_BULAN_NM = ['Januari','Februari','Maret','April','Mei','Juni','Juli',
+  'Agustus','September','Oktober','November','Desember'];
+function tanyaIso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function tanyaDateLabel(iso){ var p=iso.split('-').map(Number);
+  var d=new Date(p[0],p[1]-1,p[2]);
+  return TANYA_HARI[d.getDay()]+', '+p[2]+' '+TANYA_BULAN_NM[p[1]-1]+' '+p[0]; }
+function tanyaParseDate(q){
+  var now=new Date(); now.setHours(12,0,0,0);
+  var m=q.match(/(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)(?:\s+(\d{4}))?/);
+  if(m){ var y=m[3]?+m[3]:now.getFullYear();
+    return tanyaIso(new Date(y,TANYA_BULAN[m[2]]-1,+m[1])); }
+  if(/\bbesok\b/.test(q)){ now.setDate(now.getDate()+1); return tanyaIso(now); }
+  if(/\bkemarin\b/.test(q)){ now.setDate(now.getDate()-1); return tanyaIso(now); }
+  if(/hari ini/.test(q)) return tanyaIso(now);
+  return null;
+}
+function tanyaVerseRange(ref){
+  var m=ref.replace(/\./g,'').match(/(Mat|Mrk|Luk|Yoh)\s+(\d+):(\d+)(?:\s*-\s*(?:(\d+):)?(\d+))?/);
+  if(!m || typeof AL_DATA==='undefined' || !AL_DATA[m[1]]) return null;
+  var book=m[1], c1=+m[2], v1=+m[3], c2=m[4]?+m[4]:c1, v2=m[5]?+m[5]:v1, out=[];
+  for(var c=c1;c<=c2;c++){ var ch=AL_DATA[book][c]||[];
+    ch.forEach(function(x){ if((c>c1||x.v>=v1)&&(c<c2||x.v<=v2)) out.push(x.v+'. '+x.t); }); }
+  return out.length?out.join(' '):null;
+}
+function tanyaDateIntent(qRaw){
+  var q=' '+qRaw.toLowerCase()+' ';
+  var isInjil=/injil/.test(q), isBacaan=/bacaan/.test(q),
+      isPerayaan=/perayaan|hari raya|peringatan/.test(q), isSanto=/santo|santa/.test(q);
+  if(!isInjil && !isBacaan && !isPerayaan && !isSanto) return null;
+  var iso=tanyaParseDate(q);
+  if(!iso) return null;
+  if(typeof KL==='undefined' || !KL[iso])
+    return '<p class="tanya-note">Data kalender untuk '+tanyaEsc(tanyaDateLabel(iso))+
+           ' tidak ada di aplikasi.</p>';
+  var e=KL[iso], head=tanyaDateLabel(iso)+' — '+e.t+
+      (e.k?' ('+e.k+')':'')+(e.s?' · Masa '+e.s:'')+(e.w?' · Warna '+e.w:'');
+  if(isSanto && !isBacaan && !isInjil){
+    var ss=(typeof KL_SS!=='undefined')?KL_SS[iso.slice(5)]:null;
+    if(ss && ss.length)
+      return '<div class="tanya-card"><div class="tanya-src">'+tanyaEsc(head)+'</div><p><b>'+
+             tanyaEsc(ss[0])+'</b></p><p>'+tanyaEsc(String(ss[1]||'').slice(0,1200))+'</p></div>';
+    return '<div class="tanya-card"><div class="tanya-src">'+tanyaEsc(head)+
+           '</div><p>Tidak ada teks Santo/Santa untuk tanggal ini.</p></div>';
+  }
+  var bco='', main=e.b||'';
+  var bm=main.match(/^(.*?)\.?\s*BcO\s+(.+)$/);
+  if(bm){ main=bm[1]; bco=bm[2].replace(/\.$/,''); }
+  var segs=main.split(';').map(function(x){return x.trim();}).filter(Boolean);
+  var gospel=null;
+  segs.forEach(function(x){ if(/(Mat|Mrk|Luk|Yoh)\.?\s*\d+:/.test(x)) gospel=x; });
+  if(isInjil && gospel){
+    var txt=tanyaVerseRange(gospel);
+    return '<div class="tanya-card"><div class="tanya-src">Injil '+tanyaEsc(head)+
+           '</div><p><b>'+tanyaEsc(gospel)+'</b></p>'+
+           (txt?'<p>'+tanyaEsc(txt)+'</p>':'')+'</div>';
+  }
+  if(isBacaan || isInjil){
+    var labels=['Bacaan I','Mazmur Tanggapan','Bacaan II','Injil'];
+    var items=segs.map(function(x,i){
+      var lab=/(Mat|Mrk|Luk|Yoh)\.?\s*\d+:/.test(x)?'Injil':
+              /^(Mzm|MT)\b/.test(x)?'Mazmur Tanggapan':(labels[i]||'Bacaan');
+      return '<li><b>'+lab+':</b> '+tanyaEsc(x)+'</li>'; }).join('');
+    if(bco) items+='<li><b>BcO:</b> '+tanyaEsc(bco)+'</li>';
+    var gt=gospel?tanyaVerseRange(gospel):null;
+    return '<div class="tanya-card"><div class="tanya-src">Bacaan '+tanyaEsc(head)+
+           '</div><ul class="tanya-list">'+items+'</ul>'+
+           (gt?'<p><b>Injil '+tanyaEsc(gospel)+'</b></p><p>'+tanyaEsc(gt)+'</p>':'')+'</div>';
+  }
+  return '<div class="tanya-card"><div class="tanya-src">'+tanyaEsc(tanyaDateLabel(iso))+
+         '</div><p><b>'+tanyaEsc(e.t)+'</b>'+(e.k?' — '+tanyaEsc(e.k):'')+
+         (e.s?' · Masa '+tanyaEsc(e.s):'')+(e.w?' · Warna liturgi '+tanyaEsc(e.w):'')+
+         '</p><p>Bacaan: '+tanyaEsc(e.b||'')+'</p></div>';
+}
+
 function tanyaAsk(q){
   var input = document.getElementById('tanya-q');
   var out = document.getElementById('tanya-answer');
   q = (q != null ? q : (input ? input.value : '')).trim();
   if (!q || !out) return;
   if (input) { input.value = q; tanyaGrow(input); }
+  var dateHtml = null;
+  try { dateHtml = tanyaDateIntent(q); } catch(e) { dateHtml = null; }
+  if (dateHtml) { out.innerHTML = dateHtml; return; }
   out.innerHTML = '<p class="tanya-note">Memuat…</p>';
   tanyaLoadIndex().then(function(idx){
     if (!idx) return;
@@ -68288,7 +68376,7 @@ function latestApkUrl(rel){
    Per-version dismissal still respected. Manual tap bypasses dismissal. */
 function checkUpdate(){
   var chip = document.getElementById('version-chip');
-  if (chip) chip.textContent = 'v' + APP_VERSION;
+  if (chip) chip.textContent = 'v' + APP_VERSION + ' · periksa pembaruan';
   if (UPDATE_CHANNEL !== 'github' || typeof fetch === 'undefined') return;
   fetchLatestRelease()
     .then(function(rel){
