@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "documents": [
+  {
+   "slug": "magnifica-humanitas",
+   "title": "Magnifica Humanitas",
+   "pope": "Paus Leo XIV",
+   "year": 2026,
+   "topic": "Kecerdasan buatan dan kemanusiaan",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+   "paragraphs": 245,
+   "bytes": 242162
+  },
+  {
+   "slug": "dilexit-nos",
+   "title": "Dilexit Nos",
+   "pope": "Paus Fransiskus",
+   "year": 2024,
+   "topic": "Hati Kudus Yesus",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html",
+   "paragraphs": 220,
+   "bytes": 163119
+  },
+  {
+   "slug": "fratelli-tutti",
+   "title": "Fratelli Tutti",
+   "pope": "Paus Fransiskus",
+   "year": 2020,
+   "topic": "Persaudaraan dan persahabatan sosial",
+   "lang": "id",
+   "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124",
+   "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf",
+   "paragraphs": 287,
+   "bytes": 268329
+  },
+  {
+   "slug": "laudato-si",
+   "title": "Laudato Si'",
+   "pope": "Paus Fransiskus",
+   "year": 2015,
+   "topic": "Perawatan rumah kita bersama (lingkungan)",
+   "lang": "id",
+   "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)",
+   "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf",
+   "paragraphs": 246,
+   "bytes": 253087
+  },
+  {
+   "slug": "lumen-fidei",
+   "title": "Lumen Fidei",
+   "pope": "Paus Fransiskus",
+   "year": 2013,
+   "topic": "Cahaya iman",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html",
+   "paragraphs": 60,
+   "bytes": 104275
+  },
+  {
+   "slug": "caritas-in-veritate",
+   "title": "Caritas in Veritate",
+   "pope": "Paus Benediktus XVI",
+   "year": 2009,
+   "topic": "Pembangunan manusia integral",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html",
+   "paragraphs": 79,
+   "bytes": 175717
+  },
+  {
+   "slug": "spe-salvi",
+   "title": "Spe Salvi",
+   "pope": "Paus Benediktus XVI",
+   "year": 2007,
+   "topic": "Pengharapan",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
+   "paragraphs": 50,
+   "bytes": 109032
+  },
+  {
+   "slug": "deus-caritas-est",
+   "title": "Deus Caritas Est",
+   "pope": "Paus Benediktus XVI",
+   "year": 2005,
+   "topic": "Kasih",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html",
+   "paragraphs": 42,
+   "bytes": 90852
+  },
+  {
+   "slug": "fides-et-ratio",
+   "title": "Fides et Ratio",
+   "pope": "Paus Yohanes Paulus II",
+   "year": 1998,
+   "topic": "Iman dan akal budi",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html",
+   "paragraphs": 108,
+   "bytes": 197045
+  },
+  {
+   "slug": "evangelium-vitae",
+   "title": "Evangelium Vitae",
+   "pope": "Paus Yohanes Paulus II",
+   "year": 1995,
+   "topic": "Injil kehidupan",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html",
+   "paragraphs": 105,
+   "bytes": 264790
+  },
+  {
+   "slug": "laborem-exercens",
+   "title": "Laborem Exercens",
+   "pope": "Paus Yohanes Paulus II",
+   "year": 1981,
+   "topic": "Kerja manusia",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html",
+   "paragraphs": 27,
+   "bytes": 127478
+  },
+  {
+   "slug": "redemptor-hominis",
+   "title": "Redemptor Hominis",
+   "pope": "Paus Yohanes Paulus II",
+   "year": 1979,
+   "topic": "Kristus Penebus manusia",
+   "lang": "en",
+   "source_name": "vatican.va",
+   "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html",
+   "paragraphs": 22,
+   "bytes": 122709
+  }
+ ]
+}

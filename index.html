@@ -497,13 +497,21 @@ header .searchwrap{margin-top:7px;}
 header .searchwrap input{width:100%;max-width:100%;box-sizing:border-box;padding:8px 12px;}
 header.folded .titleblock{display:none;}
 </style>
+
+<style>
+.ens-body{font-size:17px;line-height:1.65;padding:8px 4px}
+.ens-body p{margin:0 0 14px}
+.ens-body .ens-n{font-weight:700;color:var(--accent)}
+.ens-badge{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:12px;margin-left:6px}
+.ens-badge.dl{background:#e6f4ea;border-color:#9fd3ae}
+</style>
 </head>
 <body>
 <header>
 <div class="headrow">
 <button id="menu-btn" onclick="toggleDrawer()" aria-label="Buka menu" aria-expanded="false"><span class="mb-ic">☰</span><span class="mb-tx">Menu</span></button>
 <div class="titleblock"><h1>🕯️ Katolik Digital Offline</h1>
-<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.4 · periksa pembaruan</button></div>
+<button id="version-chip" onclick="checkUpdateManual()" aria-label="Versi aplikasi, ketuk untuk periksa pembaruan" title="Ketuk untuk periksa pembaruan">v4.10.5 · periksa pembaruan</button></div>
 <button id="tanya-btn" onclick="showTanya()" aria-label="Tanya">💬 Tanya</button>
 </div>
 <nav class="booknav">
@@ -565,6 +573,7 @@ header.folded .titleblock{display:none;}
   <button class="drawer-item" data-tab="kgk" onclick="magOpen('kgk');closeDrawer()">📖 KGK</button>
   <button class="drawer-item" data-tab="khk" onclick="magOpen('khk');closeDrawer()">⚖️ KHK</button>
   <button class="drawer-item" data-tab="pumr" onclick="magOpen('pumr');closeDrawer()">📜 PUMR</button>
+  <button class="drawer-item" data-tab="ens" onclick="ensOpen();closeDrawer()">✉️ Ensiklik</button>
 </aside>
 <script>
 function openDrawer(){ var p=document.getElementById('side-panel'); var b=document.getElementById('drawer-backdrop'); var m=document.getElementById('menu-btn'); if(p) p.classList.add('open'); if(b) b.classList.add('open'); if(m) m.setAttribute('aria-expanded','true'); }
@@ -610,6 +619,7 @@ if(document.readyState!=='loading') syncHeaderPad(); else document.addEventListe
   <button id="tab-kgk" onclick="magOpen('kgk')">📖 KGK</button>
   <button id="tab-khk" onclick="magOpen('khk')">⚖️ KHK</button>
   <button id="tab-pumr" onclick="magOpen('pumr')">📜 PUMR</button>
+  <button id="tab-ens" onclick="ensOpen()">✉️ Ensiklik</button>
 </nav>
 </div>
 <div id="view-ps" style="display:none">
@@ -1759,6 +1769,24 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   </div>
   <div id="tanya-answer"></div>
 </div>
+
+<div id="view-ensiklik" style="display:none"><main>
+<div id="ens-list-wrap">
+<p class="tanya-note" style="padding:12px 16px 0">Ensiklik Paus — ketuk untuk mengunduh (butuh internet sekali), sesudah itu terbaca offline di aplikasi. Teks tidak dibundel dalam APK.</p>
+<div class="countline" id="ens-countline"></div>
+<ul class="songlist" id="ens-list"></ul>
+</div>
+<div class="detail" id="ens-detail" style="display:none">
+<button class="back" onclick="ensShowList()">← Kembali ke daftar Ensiklik</button>
+<div class="dhead"><div class="num" id="ens-d-num"></div><h2 id="ens-d-title"></h2><div class="info" id="ens-d-info"></div></div>
+<div class="toolbar"><span class="fslbl">Teks</span>
+<button class="fsbtn" onclick="ensFs(-1)" aria-label="Perkecil teks">A−</button>
+<button class="fsbtn" onclick="ensFs(1)" aria-label="Perbesar teks">A+</button>
+<button class="fsbtn" style="width:auto;padding:0 10px" onclick="ensDeleteCurrent()">Hapus unduhan</button></div>
+<div id="ens-d-content" class="ens-body"></div>
+<p class="tanya-note" id="ens-d-source"></p>
+</div>
+</main></div>
 <footer id="app-footer">
   <div id="stats"></div>
   <div id="mz-stats"></div>
@@ -1772,7 +1800,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.4 · Banner ringkas di atas, aman semua tab 2026-12-22</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.10.5 · Banner ringkas di atas, aman semua tab 2026-12-22</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -1917,7 +1945,7 @@ function magUpdateStats(){
 /* ===== TAB SWITCHING (3 pilar: Kitab Suci / Tradisi Suci / Magisterium) ===== */
 var KS_TABS = ['al','mz'];
 var TRADISI_TABS = ['ps','greg','lain','doa','rosario','kl','glo'];
-var MAG_TABS = ['tpe','mag','kgk','khk','pumr'];
+var MAG_TABS = ['tpe','mag','kgk','khk','pumr','ens'];
 var LAGU_TABS = ['ps','mz','greg','lain']; /* legacy, dipertahankan untuk kompatibilitas */
 function showLagu(silent){
   /* legacy: arahkan ke Tradisi */
@@ -1947,10 +1975,10 @@ function showTab(w, silent){
   var _ft=document.getElementById('app-footer'); if(_ft)_ft.style.display='';
   var _bn=document.querySelector('header .booknav'); if(_bn)_bn.style.display='';
   LM_TAB = w;
-  var tabs = ['ps','mz','doa','rosario','tpe','greg','lain','kl','glo','al','mag','kgk','khk','pumr'];
-  var vmap = {ps:'view-ps',mz:'view-mz',doa:'view-doa',rosario:'view-rosario',tpe:'view-tpe',greg:'view-greg',lain:'view-lain',glo:'view-glo',kl:'view-kl',al:'view-al',mag:'view-mag',kgk:'view-mag',khk:'view-mag',pumr:'view-mag'};
-  var bmap = {ps:'tab-ps',mz:'tab-mz',doa:'tab-doa',rosario:'tab-rosario',tpe:'tab-tpe',greg:'tab-greg',lain:'tab-lain',glo:'tab-glo',kl:'tab-kl',al:'tab-al',kgk:'tab-kgk',khk:'tab-khk',pumr:'tab-pumr'};
-  var qmap = {ps:'q-wrap',mz:'mz-q-wrap',doa:'doa-q-wrap',rosario:'rosario-q-wrap',tpe:'tpe-q-wrap',greg:'greg-q-wrap',lain:'lain-q-wrap',glo:'glo-q-wrap',kl:'kl-q-wrap',al:'al-q-wrap',mag:'mag-q-wrap',kgk:'mag-q-wrap',khk:'mag-q-wrap',pumr:'mag-q-wrap'};
+  var tabs = ['ps','mz','doa','rosario','tpe','greg','lain','kl','glo','al','mag','kgk','khk','pumr','ens'];
+  var vmap = {ps:'view-ps',mz:'view-mz',doa:'view-doa',rosario:'view-rosario',tpe:'view-tpe',greg:'view-greg',lain:'view-lain',glo:'view-glo',kl:'view-kl',al:'view-al',mag:'view-mag',kgk:'view-mag',khk:'view-mag',pumr:'view-mag',ens:'view-ensiklik'};
+  var bmap = {ps:'tab-ps',mz:'tab-mz',doa:'tab-doa',rosario:'tab-rosario',tpe:'tab-tpe',greg:'tab-greg',lain:'tab-lain',glo:'tab-glo',kl:'tab-kl',al:'tab-al',kgk:'tab-kgk',khk:'tab-khk',pumr:'tab-pumr',ens:'tab-ens'};
+  var qmap = {ps:'q-wrap',mz:'mz-q-wrap',doa:'doa-q-wrap',rosario:'rosario-q-wrap',tpe:'tpe-q-wrap',greg:'greg-q-wrap',lain:'lain-q-wrap',glo:'glo-q-wrap',kl:'kl-q-wrap',al:'al-q-wrap',mag:'mag-q-wrap',kgk:'mag-q-wrap',khk:'mag-q-wrap',pumr:'mag-q-wrap',ens:'ens-q-wrap'};
   var isKS = KS_TABS.indexOf(w) !== -1;
   var isTradisi = TRADISI_TABS.indexOf(w) !== -1;
   var isMag = MAG_TABS.indexOf(w) !== -1;
@@ -68254,7 +68282,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.10.4';
+var APP_VERSION = '4.10.5';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
@@ -68449,7 +68477,7 @@ function tanyaAsk(q){
   if (!q || !out) return;
   if (input) { input.value = q; tanyaGrow(input); }
   var dateHtml = null;
-  try { dateHtml = tanyaDateIntent(q); } catch(e) { dateHtml = null; }
+  try { dateHtml = (typeof tanyaEnsiklikIntent==='function' ? tanyaEnsiklikIntent(q) : null) || tanyaDateIntent(q); } catch(e) { dateHtml = null; }
   if (dateHtml) { out.innerHTML = dateHtml; return; }
   out.innerHTML = '<p class="tanya-note">Memuat…</p>';
   tanyaLoadIndex().then(function(idx){
@@ -68588,5 +68616,113 @@ else checkUpdate();
     <div class="update-btns" id="update-btns"></div>
   </div>
 </div>
+
+<script>
+var ENS_DOCS = [{"slug": "magnifica-humanitas", "title": "Magnifica Humanitas", "pope": "Paus Leo XIV", "year": 2026, "topic": "Kecerdasan buatan dan kemanusiaan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html", "paragraphs": 245, "bytes": 242162}, {"slug": "dilexit-nos", "title": "Dilexit Nos", "pope": "Paus Fransiskus", "year": 2024, "topic": "Hati Kudus Yesus", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html", "paragraphs": 220, "bytes": 163119}, {"slug": "fratelli-tutti", "title": "Fratelli Tutti", "pope": "Paus Fransiskus", "year": 2020, "topic": "Persaudaraan dan persahabatan sosial", "lang": "id", "source_name": "Dokpen KWI, Seri Dokumen Gerejawi No. 124", "source_url": "http://www.dokpenkwi.org/wp-content/uploads/2021/04/Seri-Dokumen-Gerejawi-No-124-FRATELLI-TUTTI.pdf", "paragraphs": 287, "bytes": 268329}, {"slug": "laudato-si", "title": "Laudato Si'", "pope": "Paus Fransiskus", "year": 2015, "topic": "Perawatan rumah kita bersama (lingkungan)", "lang": "id", "source_name": "Penerbit Obor (terjemahan Martin Harun, OFM)", "source_url": "https://www.salibsucicilincing.org/_files/ugd/8ce72e_d470bb3a16874cacaf6db1a092ed557f.pdf", "paragraphs": 246, "bytes": 253087}, {"slug": "lumen-fidei", "title": "Lumen Fidei", "pope": "Paus Fransiskus", "year": 2013, "topic": "Cahaya iman", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html", "paragraphs": 60, "bytes": 104275}, {"slug": "caritas-in-veritate", "title": "Caritas in Veritate", "pope": "Paus Benediktus XVI", "year": 2009, "topic": "Pembangunan manusia integral", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20090629_caritas-in-veritate.html", "paragraphs": 79, "bytes": 175717}, {"slug": "spe-salvi", "title": "Spe Salvi", "pope": "Paus Benediktus XVI", "year": 2007, "topic": "Pengharapan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html", "paragraphs": 50, "bytes": 109032}, {"slug": "deus-caritas-est", "title": "Deus Caritas Est", "pope": "Paus Benediktus XVI", "year": 2005, "topic": "Kasih", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html", "paragraphs": 42, "bytes": 90852}, {"slug": "fides-et-ratio", "title": "Fides et Ratio", "pope": "Paus Yohanes Paulus II", "year": 1998, "topic": "Iman dan akal budi", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html", "paragraphs": 108, "bytes": 197045}, {"slug": "evangelium-vitae", "title": "Evangelium Vitae", "pope": "Paus Yohanes Paulus II", "year": 1995, "topic": "Injil kehidupan", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html", "paragraphs": 105, "bytes": 264790}, {"slug": "laborem-exercens", "title": "Laborem Exercens", "pope": "Paus Yohanes Paulus II", "year": 1981, "topic": "Kerja manusia", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html", "paragraphs": 27, "bytes": 127478}, {"slug": "redemptor-hominis", "title": "Redemptor Hominis", "pope": "Paus Yohanes Paulus II", "year": 1979, "topic": "Kristus Penebus manusia", "lang": "en", "source_name": "vatican.va", "source_url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html", "paragraphs": 22, "bytes": 122709}];
+var ENS_BASE = 'https://raw.githubusercontent.com/PatrickNoFilter/katolik-digital-offline/main/data/ensiklik/';
+var ensCur = null, ensFsPx = 17;
+function ensEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function ensKey(slug){ return 'ens_'+slug; }
+function ensCached(slug){
+  try{
+    var meta = localStorage.getItem(ensKey(slug)+'_meta');
+    if(!meta) return null;
+    var n = parseInt(meta,10), parts=[];
+    for(var i=0;i<n;i++){ var p=localStorage.getItem(ensKey(slug)+'_'+i); if(p==null) return null; parts.push(p); }
+    return JSON.parse(parts.join(''));
+  }catch(e){ return null; }
+}
+function ensStore(slug, text){
+  var CH=400000, n=Math.ceil(text.length/CH);
+  ensDelete(slug);
+  for(var i=0;i<n;i++) localStorage.setItem(ensKey(slug)+'_'+i, text.slice(i*CH,(i+1)*CH));
+  localStorage.setItem(ensKey(slug)+'_meta', String(n));
+}
+function ensDelete(slug){
+  try{
+    var meta=localStorage.getItem(ensKey(slug)+'_meta');
+    var n=meta?parseInt(meta,10):0;
+    for(var i=0;i<n;i++) localStorage.removeItem(ensKey(slug)+'_'+i);
+    localStorage.removeItem(ensKey(slug)+'_meta');
+  }catch(e){}
+}
+function ensOpen(silent){ showTab('ens', silent); ensShowList(); }
+function ensShowList(){
+  var d=document.getElementById('ens-detail'), l=document.getElementById('ens-list-wrap');
+  if(d)d.style.display='none'; if(l)l.style.display='';
+  ensRenderList();
+}
+function ensRenderList(){
+  var ul=document.getElementById('ens-list'); if(!ul) return;
+  var cl=document.getElementById('ens-countline');
+  if(cl) cl.textContent = ENS_DOCS.length + ' ensiklik · unduh sekali, baca offline';
+  var h='';
+  ENS_DOCS.forEach(function(d){
+    var dl = !!localStorage.getItem(ensKey(d.slug)+'_meta');
+    h += '<li onclick="ensTap(\''+d.slug+'\')"><div class="stitle">'+ensEsc(d.title)+
+      '<span class="ens-badge">'+(d.lang==='id'?'Indonesia':'English')+'</span>'+
+      (dl?'<span class="ens-badge dl">✓ Terunduh</span>':'<span class="ens-badge">⬇ Unduh '+Math.round(d.bytes/1024)+' KB</span>')+
+      '</div><div class="sinfo">'+ensEsc(d.pope)+' · '+d.year+' · '+ensEsc(d.topic)+' · '+d.paragraphs+' nomor</div></li>';
+  });
+  ul.innerHTML=h;
+}
+function ensTap(slug){
+  var doc=null; ENS_DOCS.forEach(function(d){ if(d.slug===slug) doc=d; });
+  if(!doc) return;
+  var cached=ensCached(slug);
+  if(cached){ ensRender(doc,cached); return; }
+  var ul=document.getElementById('ens-list');
+  if(ul) ul.innerHTML='<li><div class="stitle">Mengunduh '+ensEsc(doc.title)+'…</div><div class="sinfo">Butuh internet untuk unduhan pertama.</div></li>';
+  fetch(ENS_BASE+slug+'.json').then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.text();
+  }).then(function(text){
+    var data=JSON.parse(text);
+    try{ ensStore(slug,text); }
+    catch(e){ /* quota: tetap tampilkan, tidak tersimpan */ data._unsaved=true; }
+    ensRender(doc,data);
+  }).catch(function(e){
+    ensRenderList();
+    alert('Gagal mengunduh '+doc.title+'. Periksa koneksi internet lalu coba lagi. ('+e.message+')');
+  });
+}
+function ensRender(doc,data){
+  ensCur=doc;
+  document.getElementById('ens-list-wrap').style.display='none';
+  var det=document.getElementById('ens-detail'); det.style.display='block';
+  document.getElementById('ens-d-num').textContent='Ensiklik · '+doc.pope+' · '+doc.year;
+  document.getElementById('ens-d-title').textContent=doc.title;
+  document.getElementById('ens-d-info').textContent=doc.topic+' · '+(doc.lang==='id'?'Bahasa Indonesia':'English')+' · '+data.paragraphs.length+' nomor'+(data._unsaved?' · (tidak tersimpan: penyimpanan penuh)':'');
+  var body=document.getElementById('ens-d-content');
+  body.style.fontSize=ensFsPx+'px';
+  body.innerHTML=data.paragraphs.map(function(p){
+    return '<p><span class="ens-n">'+p.n+'.</span> '+ensEsc(p.text).replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
+  }).join('');
+  document.getElementById('ens-d-source').textContent='Sumber: '+(data.source_name||'')+' — '+data.source_url+' · Untuk penggunaan non-komersial.';
+  window.scrollTo(0,0);
+  try{ history.pushState({t:'ens',slug:doc.slug},''); }catch(e){}
+}
+function ensFs(d){ ensFsPx=Math.max(13,Math.min(26,ensFsPx+d)); var b=document.getElementById('ens-d-content'); if(b)b.style.fontSize=ensFsPx+'px'; }
+function ensDeleteCurrent(){ if(!ensCur)return; ensDelete(ensCur.slug); ensShowList(); }
+function tanyaEnsiklikIntent(qRaw){
+  var q=' '+qRaw.toLowerCase()+' ';
+  if(!/ensiklik/.test(q)) return null;
+  var hits=ENS_DOCS.filter(function(d){
+    return q.indexOf(d.title.toLowerCase())>=0 ||
+      d.topic.toLowerCase().split(/[^a-z]+/).some(function(w){ return w.length>4 && q.indexOf(w)>=0; }) ||
+      (d.slug==='laudato-si'&&/lingkungan|bumi|ekologi/.test(q)) ||
+      (d.slug==='magnifica-humanitas'&&/\bai\b|kecerdasan buatan/.test(q)) ||
+      (d.slug==='fratelli-tutti'&&/persaudaraan/.test(q));
+  });
+  if(!hits.length) hits=ENS_DOCS;
+  var h='<div class="tanya-card"><div class="tanya-src">Ensiklik Paus</div>';
+  hits.slice(0,6).forEach(function(d){
+    var dl=!!localStorage.getItem(ensKey(d.slug)+'_meta');
+    h+='<p><b>'+ensEsc(d.title)+'</b> — '+ensEsc(d.pope)+' ('+d.year+'), '+ensEsc(d.topic)+'. '+
+      (dl?'Sudah terunduh, buka Magisterium → Ensiklik.':'Belum terunduh: buka Magisterium → Ensiklik, ketuk untuk mengunduh (butuh internet sekali), lalu terbaca offline.')+'</p>';
+  });
+  return h+'</div>';
+}
+</script>
 </body>
 </html>
