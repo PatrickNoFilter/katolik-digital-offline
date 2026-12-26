@@ -1811,7 +1811,7 @@ document.getElementById('rosario-q').addEventListener('input', rosRenderSearch);
   <div id="mag-stats"></div>
   <p>Sumber: <a href="https://www.lagumisa.web.id/ps.php">lagumisa.web.id</a> (Puji Syukur), <a href="https://www.lagumisa.web.id/mazmur.php">lagumisa.web.id</a> (Mazmur &amp; BPI), <a href="https://www.lagumisa.web.id/tpe.php">lagumisa.web.id</a> (TPE), <a href="https://www.lagumisa.web.id/gregorian.php">lagumisa.web.id</a> (Gregorian), &amp; <a href="https://www.lagumisa.web.id/lagulain.php">lagumisa.web.id</a> (Sumber Lain), &amp; <a href="https://bimaskatolik.kemenag.go.id/glosarium">bimaskatolik.kemenag.go.id</a> (Glosarium).<br>
   Aplikasi ini gratis dan bukan untuk penggunaan komersial. Teks Kitab Suci, lagu, dan dokumen yang termuat dikutip untuk penggunaan pribadi/liturgi; hak cipta milik pemegangnya masing-masing. Berfungsi 100% tanpa internet.</p>
-  <p id="app-ver" style="opacity:.6;font-size:12px">v4.11.2 · format bacaan Kalender Liturgi seragam</p>
+  <p id="app-ver" style="opacity:.6;font-size:12px">v4.11.3 · tab Pagi/Sore/Malam hanya bila bacaan berbeda</p>
 </footer>
 <script src="alkitab_data.js"></script>
 <script>
@@ -3929,6 +3929,19 @@ function klSetSlot(slot) {
   klSlot = slot;
   if (klCurrent && KL[klCurrent]) klOpen(klCurrent, true);
 }
+/* v4.11.3: tab Pagi/Sore/Malam hanya tampil bila formulir berbeda.
+   Tanda formulir = perayaan + warna/musim/rank + rujukan bacaan + BcO +
+   kunci teks lengkap; label sesi dan catatan sesi tidak dihitung. */
+function klFormularySig(res) {
+  if (!res) return '';
+  return JSON.stringify([res.title || '', res.w || '', res.s || '', res.k || '',
+    (res.refs || []).map(rf => [rf.label || '', rf.ref || '']),
+    res.bco || '', res.ftKey || '', !!res.sameDay, !!res.noMass]);
+}
+function klSlotsDiffer(iso) {
+  const sigs = ['pagi', 'sore', 'malam'].map(s => klFormularySig(klResolveMisa(iso, s)));
+  return !(sigs[0] === sigs[1] && sigs[1] === sigs[2]);
+}
 function klShiftISO(iso, days) {
   const p = klParseISO(iso);
   const d = new Date(p.y, p.m, p.d + days);
@@ -4429,6 +4442,13 @@ function klOpen(key, silent) {
   window.scrollTo(0, 0);
   const slot = klSlot || klDefaultSlot();
   const res = klResolveMisa(key, slot);
+  const slotsDiffer = klSlotsDiffer(key);
+  const slotbar = kl$('kl-slotbar');
+  if (slotbar) slotbar.style.display = slotsDiffer ? '' : 'none';
+  if (!slotsDiffer) {
+    res.label = (res.label || '').replace(/^Misa (Pagi|Sore|Malam) — /, '');
+    res.note = (res.note || '').replace(/^Bacaan sama untuk Misa pagi, sore, dan malam\. ?/, '');
+  }
   ['pagi', 'sore', 'malam'].forEach(s => {
     const btn = kl$('kl-slot-' + s);
     if (btn) btn.classList.toggle('on', s === slot);
@@ -69075,7 +69095,7 @@ var TANYA_INDEX_B64 =
    UPDATE_CHANNEL: 'github' = self-update sense ON (GitHub APK only).
    Play AAB build MUST sed this to 'play' (self-update off in Play build):
      sed -i "s/UPDATE_CHANNEL='github'/UPDATE_CHANNEL='play'/" index.html */
-var APP_VERSION = '4.11.2';
+var APP_VERSION = '4.11.3';
 var UPDATE_CHANNEL = 'github';
 
 var TANYA_INDEX = null, TANYA_LOADING = null;
