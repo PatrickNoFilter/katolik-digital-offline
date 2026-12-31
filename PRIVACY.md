@@ -1,14 +1,14 @@
 # Kebijakan Privasi — Katolik Digital Offline
 
-Terakhir diperbarui: 10 Desember 2026
+Terakhir diperbarui: 31 Desember 2026
 
 Katolik Digital Offline adalah aplikasi luring (offline) untuk membaca Kitab Suci, teks liturgi, lagu Puji Syukur, doa, dan glosarium Gereja Katolik dalam bahasa Indonesia.
 
 ## Data yang dikumpulkan
 
-Aplikasi ini **tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi apa pun**. Aplikasi tidak memerlukan koneksi internet untuk berfungsi dan tidak memiliki akun pengguna.
+Aplikasi ini **tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi apa pun** dan tidak memiliki akun pengguna. Hampir semua isi aplikasi bekerja luring tanpa internet; satu pengecualian adalah tab Ensiklik, yang mengunduh teks ensiklik dari repositori GitHub aplikasi ini (raw.githubusercontent.com) saat Anda membukanya. Unduhan itu tidak mengirim data pribadi apa pun — hanya permintaan berkas teks biasa, sama seperti membuka halaman web.
 
-- Tidak ada data yang dikirim ke server mana pun.
+- Tidak ada data pribadi yang dikirim ke server mana pun.
 - Tidak ada pelacakan, analitik, atau iklan.
 - Tidak ada izin perangkat yang diminta (tidak ada akses kamera, mikrofon, lokasi, kontak, atau berkas).
 - Pengaturan favorit dan riwayat pencarian disimpan hanya di perangkat Anda (penyimpanan lokal aplikasi) dan tidak pernah meninggalkan perangkat.
